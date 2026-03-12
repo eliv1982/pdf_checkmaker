@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Детализация заказа {{ invoice_id }}</title>
+  <style>
+    * { font-family: 'DejaVu Sans', 'Roboto', 'Liberation Sans', Arial, sans-serif; }
+    body { margin: 1.5em; color: #222; max-width: 800px; }
+    .header { border-bottom: 2px solid #2c3e50; padding-bottom: 0.5em; margin-bottom: 1em; }
+    .header h1 { margin: 0; font-size: 1.5em; color: #2c3e50; }
+    .header .meta { margin-top: 0.3em; font-size: 0.9em; color: #555; }
+    table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+    th, td { border: 1px solid #bdc3c7; padding: 0.5em 0.75em; text-align: left; }
+    th { background: #34495e; color: #fff; font-weight: bold; }
+    tr:nth-child(even) { background: #f8f9fa; }
+    .num { text-align: right; }
+    .total-block { margin-top: 1.5em; padding: 0.75em; background: #ecf0f1; border-radius: 4px; text-align: right; font-size: 1.15em; font-weight: bold; }
+    .footer { margin-top: 2em; font-size: 0.85em; color: #7f8c8d; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Заказ № {{ invoice_id }}</h1>
+    <p class="meta">Заказ · Позиций: {{ items | length }}</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>№</th>
+        <th>Наименование</th>
+        <th>Цена (ед.)</th>
+        <th>Кол-во</th>
+        <th>Сумма по позиции</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ item.get('product_name', item.get('name', '—')) }}</td>
+        <td class="num">{{ item.get('price', 0) }}</td>
+        <td class="num">{{ item.get('qty', 0) }}</td>
+        <td class="num">{{ (item.get('price', 0) * item.get('qty', 0)) | round(2) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="total-block">Итого к оплате: {{ total }}</div>
+
+  <div class="footer">
+    Документ сформирован по заказу {{ invoice_id }}. Всего позиций: {{ items | length }}.
+  </div>
+</body>
+</html>

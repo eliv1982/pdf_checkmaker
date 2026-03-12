@@ -1,0 +1,5 @@
+[
+  {"invoice_id": "ORD-101", "product_name": "Стол офисный", "price": 4500, "qty": 1},
+  {"invoice_id": "ORD-101", "product_name": "Стул", "price": 1200, "qty": 2},
+  {"invoice_id": "ORD-102", "product_name": "Клавиатура", "price": 899, "qty": 1}
+]

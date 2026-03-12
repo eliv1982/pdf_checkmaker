@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Счёт {{ invoice_id }}</title>
+  <style>
+    /* Локальные шрифты для PDF (WeasyPrint); кириллица: DejaVu Sans, Roboto */
+    body { font-family: 'DejaVu Sans', 'Roboto', Arial, sans-serif; background: #f5f7fa; margin: 0; padding: 2em; }
+    .invoice-card { max-width: 900px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); overflow: hidden; }
+    .header { background: #3498db; color: white; padding: 1.5em 2em; }
+    .header h1 { margin: 0; font-weight: 300; font-size: 2em; }
+    .header p { margin: 0.5em 0 0; opacity: 0.9; }
+    .content { padding: 2em; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; color: #7f8c8d; font-weight: 400; border-bottom: 2px solid #ecf0f1; padding-bottom: 0.5em; }
+    td { padding: 0.8em 0; border-bottom: 1px solid #ecf0f1; }
+    .amount { text-align: right; }
+    .total-row { font-weight: 700; font-size: 1.2em; border-top: 2px solid #bdc3c7; border-bottom: none; }
+    .total-row td { padding-top: 1em; border-bottom: none; }
+    .footer { background: #ecf0f1; padding: 1em 2em; text-align: center; color: #7f8c8d; }
+  </style>
+</head>
+<body>
+  <div class="invoice-card">
+    <div class="header">
+      <h1>СЧЁТ № {{ invoice_id }}</h1>
+      <p>Дата выставления: {{ date }}</p>
+    </div>
+    <div class="content">
+      <table>
+        <thead>
+          <tr>
+            <th>Наименование</th>
+            <th class="amount">Цена</th>
+            <th class="amount">Кол-во</th>
+            <th class="amount">Сумма</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>{{ item.get('product_name', item.get('name', '—')) }}</td>
+            <td class="amount">{{ item.get('price', 0) }}</td>
+            <td class="amount">{{ item.get('qty', 0) }}</td>
+            <td class="amount">{{ (item.get('price', 0) * item.get('qty', 0)) | round(2) }}</td>
+          </tr>
+          {% endfor %}
+          <tr class="total-row">
+            <td colspan="3" style="text-align: right;">ИТОГО:</td>
+            <td class="amount">{{ total }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer">
+      <span>{{ payment_terms }}</span>
+    </div>
+  </div>
+</body>
+</html>

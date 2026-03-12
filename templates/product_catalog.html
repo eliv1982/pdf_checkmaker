@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Каталог · {{ invoice_id }}</title>
+  <style>
+    * { font-family: 'DejaVu Sans', 'Roboto', 'Liberation Sans', Arial, sans-serif; }
+    body { margin: 1.5em; color: #222; }
+    .catalog-title { font-size: 1.3em; color: #1a5276; border-bottom: 1px solid #1a5276; padding-bottom: 0.3em; margin-bottom: 1em; }
+    .catalog-subtitle { font-size: 0.95em; color: #566573; margin-bottom: 1em; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #aed6f1; padding: 0.45em 0.6em; text-align: left; }
+    th { background: #d6eaf8; color: #1a5276; font-weight: bold; }
+    .col-num { width: 3em; text-align: center; }
+    .col-name { }
+    .col-price, .col-qty, .col-sum { text-align: right; width: 6em; }
+    .summary { margin-top: 1em; padding: 0.5em; text-align: right; font-weight: bold; color: #1a5276; }
+  </style>
+</head>
+<body>
+  <h1 class="catalog-title">Каталог товаров</h1>
+  <p class="catalog-subtitle">Заказ: {{ invoice_id }} · Позиций в каталоге: {{ items | length }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="col-num">№</th>
+        <th class="col-name">Наименование товара</th>
+        <th class="col-price">Цена</th>
+        <th class="col-qty">Кол-во</th>
+        <th class="col-sum">Сумма</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td class="col-num">{{ loop.index }}</td>
+        <td>{{ item.get('product_name', item.get('name', '—')) }}</td>
+        <td class="col-price">{{ item.get('price', 0) }}</td>
+        <td class="col-qty">{{ item.get('qty', 0) }}</td>
+        <td class="col-sum">{{ (item.get('price', 0) * item.get('qty', 0)) | round(2) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="summary">Итого по каталогу: {{ total }}</p>
+</body>
+</html>

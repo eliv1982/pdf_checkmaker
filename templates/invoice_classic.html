@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Счёт № {{ invoice_id }}</title>
+  <style>
+    body { font-family: 'Times New Roman', 'DejaVu Serif', serif; background: #fef9e7; margin: 2em; color: #3e2c1b; }
+    .border-box { border: 2px solid #8b5a2b; padding: 1.5em; max-width: 900px; margin: 0 auto; background: #fffbf0; }
+    h2 { text-align: center; text-transform: uppercase; letter-spacing: 2px; color: #8b5a2b; border-bottom: 1px dashed #8b5a2b; padding-bottom: 0.3em; }
+    .invoice-details { text-align: right; font-style: italic; margin-bottom: 1.5em; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #ebd5b3; color: #3e2c1b; padding: 0.5em; border: 1px solid #8b5a2b; }
+    td { padding: 0.5em; border: 1px solid #8b5a2b; }
+    .amount { text-align: right; }
+    .total { font-weight: bold; text-align: right; margin-top: 1em; font-size: 1.2em; }
+    .signature { margin-top: 2em; display: flex; justify-content: space-between; }
+    .signature div { width: 200px; border-top: 1px solid #8b5a2b; padding-top: 0.3em; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="border-box">
+    <h2>Счёт</h2>
+    <div class="invoice-details">№ {{ invoice_id }} от {{ date }}</div>
+    <table>
+      <thead>
+        <tr>
+          <th>№ п/п</th>
+          <th>Товар</th>
+          <th class="amount">Цена, руб.</th>
+          <th class="amount">Кол-во</th>
+          <th class="amount">Сумма, руб.</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ item.get('product_name', item.get('name', '—')) }}</td>
+          <td class="amount">{{ item.get('price', 0) }}</td>
+          <td class="amount">{{ item.get('qty', 0) }}</td>
+          <td class="amount">{{ (item.get('price', 0) * item.get('qty', 0)) | round(2) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="total">Итого к оплате: {{ total }} руб.</div>
+    <p style="margin-top: 1em; font-size: 0.95em;">{{ payment_terms }}</p>
+    <div class="signature">
+      <div>Руководитель</div>
+      <div>Главный бухгалтер</div>
+    </div>
+  </div>
+</body>
+</html>

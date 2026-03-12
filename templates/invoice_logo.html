@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Счёт {{ invoice_id }}</title>
+  <style>
+    body { font-family: 'DejaVu Sans', Arial, sans-serif; margin: 2em; }
+    .company-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #2c3e50; padding-bottom: 1em; margin-bottom: 1em; }
+    .logo { font-size: 2.5em; font-weight: bold; color: #2c3e50; background: #ecf0f1; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .company-details { text-align: right; }
+    .invoice-title { font-size: 1.8em; color: #34495e; }
+    table { width: 100%; border-collapse: collapse; margin: 1.5em 0; }
+    th { background: #34495e; color: white; padding: 0.5em; }
+    td { padding: 0.5em; border-bottom: 1px solid #bdc3c7; }
+    .amount { text-align: right; }
+    .grand-total { background: #ecf0f1; font-weight: bold; font-size: 1.1em; }
+    .grand-total td { border-top: 2px solid #34495e; }
+    .footer { margin-top: 2em; color: #7f8c8d; font-size: 0.9em; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="company-header">
+    <div class="logo">ЛОГО</div>
+    <div class="company-details">
+      <strong>ООО "Ромашка"</strong><br>
+      ИНН 1234567890, КПП 123456001<br>
+      тел. +7 (495) 123-45-67
+    </div>
+  </div>
+  <h1 class="invoice-title">СЧЕТ № {{ invoice_id }}</h1>
+  <p>Дата: {{ date }}</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Товар</th>
+        <th class="amount">Цена</th>
+        <th class="amount">Кол-во</th>
+        <th class="amount">Сумма</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.get('product_name', item.get('name', '—')) }}</td>
+        <td class="amount">{{ item.get('price', 0) }}</td>
+        <td class="amount">{{ item.get('qty', 0) }}</td>
+        <td class="amount">{{ (item.get('price', 0) * item.get('qty', 0)) | round(2) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr class="grand-total">
+        <td colspan="3" style="text-align: right;">ИТОГО:</td>
+        <td class="amount">{{ total }}</td>
+      </tr>
+    </tfoot>
+  </table>
+  <div class="footer">
+    <p>{{ payment_terms }}</p>
+    <p>Банк получателя: ПАО СБЕРБАНК, БИК 044525225, р/с 40702810123450001234</p>
+    <p>Генеральный директор _______________ /Иванов И.И./</p>
+  </div>
+</body>
+</html>
