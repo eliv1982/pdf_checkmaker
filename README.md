@@ -20,8 +20,8 @@
 
 ```bash
 # Клонируйте репозиторий и перейдите в папку (Windows и macOS)
-git clone https://github.com/eliv1982/pdf_generator.git
-cd pdf_generator
+git clone <URL-вашего-репозитория>
+cd pdf_checkmaker
 
 # Создайте виртуальное окружение (рекомендуется)
 python -m venv venv
@@ -32,7 +32,7 @@ python -m venv venv
 pip install -r requirements.txt
 
 # Запустите генератор
-python pdf_generator.py
+python pdf_checkmaker.py
 ```
 
 Скрипт создаст папки `data`, `templates` и `output` (если их ещё нет), покажет списки файлов и шаблонов. Введите номер файла данных, номер шаблона и номер заказа — PDF-счёт появится в `output` и откроется в программе просмотра по умолчанию.
@@ -42,10 +42,11 @@ python pdf_generator.py
 ## Структура проекта
 
 ```
-pdf_generator/
-├── pdf_generator.py           # основной скрипт
+pdf_checkmaker/
+├── pdf_checkmaker.py          # основной скрипт
 ├── requirements.txt           # pandas, Jinja2, WeasyPrint
 ├── README.md
+├── DEPLOY.md                  # инструкция по отправке в репозиторий
 ├── data/                      # исходные данные (CSV и JSON)
 │   ├── invoices.csv
 │   ├── orders.json

@@ -1,10 +1,10 @@
-# Отправка проекта в GitHub
+# Отправка проекта в репозиторий
 
 В репозиторий включаются только необходимые файлы (без venv, output и лишних данных).
 
 ## Что попадает в репозиторий
 
-- `pdf_generator.py` — основной скрипт (кроссплатформенный: Windows и macOS)
+- `pdf_checkmaker.py` — основной скрипт (кроссплатформенный: Windows и macOS)
 - `requirements.txt`
 - `README.md`
 - `.gitignore`
@@ -21,16 +21,16 @@
 # 1. Инициализация (если ещё не сделано)
 git init
 
-# 2. Подключить удалённый репозиторий
-git remote add origin https://github.com/eliv1982/pdf_generator.git
+# 2. Подключить удалённый репозиторий (подставьте URL своего репозитория)
+git remote add origin <URL-вашего-репозитория>
 
 # 3. Добавить только нужные файлы (шаблоны + протестированные данные)
-git add .gitignore pdf_generator.py requirements.txt README.md DEPLOY.md
+git add .gitignore pdf_checkmaker.py requirements.txt README.md DEPLOY.md
 git add templates/*.html
 git add data/invoices.csv data/orders.json
 
 # 4. Коммит
-git commit -m "Initial commit: PDF generator with templates and sample data"
+git commit -m "Initial commit: PDF Checkmaker with templates and sample data"
 
 # 5. Ветка main и отправка (репозиторий пустой)
 git branch -M main
@@ -48,13 +48,13 @@ git pull origin main --allow-unrelated-histories
 ## Проверка после клонирования (Windows и macOS)
 
 ```bash
-git clone https://github.com/eliv1982/pdf_generator.git
-cd pdf_generator
+git clone <URL-вашего-репозитория>
+cd pdf_checkmaker
 python -m venv venv
 # Windows: venv\Scripts\activate
 # macOS: source venv/bin/activate
 pip install -r requirements.txt
-python pdf_generator.py
+python pdf_checkmaker.py
 ```
 
 Выберите файл данных (1 или 2), шаблон (1–5) и номер заказа — PDF должен сгенерироваться в `output/` и открыться.
