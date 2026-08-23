@@ -22,9 +22,9 @@
   <div class="company-header">
     <div class="logo">ЛОГО</div>
     <div class="company-details">
-      <strong>ООО "Ромашка"</strong><br>
-      ИНН 1234567890, КПП 123456001<br>
-      тел. +7 (495) 123-45-67
+      <strong>ООО «Пример»</strong> (демо-реквизиты)<br>
+      ИНН 0000000000, КПП 000000000<br>
+      тел. +7 (000) 000-00-00
     </div>
   </div>
   <h1 class="invoice-title">СЧЕТ № {{ invoice_id }}</h1>
@@ -41,10 +41,10 @@
     <tbody>
       {% for item in items %}
       <tr>
-        <td>{{ item.get('product_name', item.get('name', '—')) }}</td>
-        <td class="amount">{{ item.get('price', 0) }}</td>
-        <td class="amount">{{ item.get('qty', 0) }}</td>
-        <td class="amount">{{ (item.get('price', 0) * item.get('qty', 0)) | round(2) }}</td>
+        <td>{{ item.product_name }}</td>
+        <td class="amount">{{ item.price }}</td>
+        <td class="amount">{{ item.qty }}</td>
+        <td class="amount">{{ item.line_total }}</td>
       </tr>
       {% endfor %}
     </tbody>
@@ -57,8 +57,8 @@
   </table>
   <div class="footer">
     <p>{{ payment_terms }}</p>
-    <p>Банк получателя: ПАО СБЕРБАНК, БИК 044525225, р/с 40702810123450001234</p>
-    <p>Генеральный директор _______________ /Иванов И.И./</p>
+    <p>Банк получателя: ПАО «Пример Банк», БИК 000000000, р/с 00000000000000000000 (демо)</p>
+    <p>Генеральный директор _______________ /Петров П.П./</p>
   </div>
 </body>
 </html>

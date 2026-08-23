@@ -38,10 +38,10 @@
       {% for item in items %}
       <tr>
         <td>{{ loop.index }}</td>
-        <td>{{ item.get('product_name', item.get('name', '—')) }}</td>
-        <td class="num">{{ item.get('price', 0) }}</td>
-        <td class="num">{{ item.get('qty', 0) }}</td>
-        <td class="num">{{ (item.get('price', 0) * item.get('qty', 0)) | round(2) }}</td>
+        <td>{{ item.product_name }}</td>
+        <td class="num">{{ item.price }}</td>
+        <td class="num">{{ item.qty }}</td>
+        <td class="num">{{ item.line_total }}</td>
       </tr>
       {% endfor %}
     </tbody>

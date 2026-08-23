@@ -1,96 +1,99 @@
-# PDF Checkmaker — счета, заказы, каталоги и любые документы в PDF
+# PDF Checkmaker
 
-**Один скрипт — любые документы.** Генерируйте PDF из ваших данных: счета на оплату, детализацию заказов, каталоги товаров или собственные формы — всё по вашим HTML-шаблонам. Без Excel и тяжёлых программ: выберите файл с данными, шаблон и нужную запись — готовый PDF сохраняется в папку и сразу открывается.
+Small CLI utility that generates PDF documents from CSV/JSON data using Jinja2 HTML templates and WeasyPrint. Pick a data file, template, and record — the script renders HTML and saves a PDF to `output/`.
 
----
-
-## Почему PDF Checkmaker?
-
-- **Один инструмент под разные задачи** — счета, заказы, каталоги, накладные, отчёты. Тип документа задаётся шаблоном, который вы выбираете или создаёте сами.
-- **Без настроек** — положите CSV или JSON в папку `data`, шаблоны в `templates`, запустите скрипт и выбирайте пункты в меню.
-- **Ваши шаблоны — ваш формат** — обычный HTML + Jinja2: свой дизайн, свои колонки, свои стили. В комплекте пять примеров: классический счёт, счёт с логотипом и реквизитами, современный стиль, детализация заказа, каталог товаров. Добавляйте свои — они автоматически появятся в меню.
-- **Кириллица из коробки** — корректное отображение русского текста в PDF (DejaVu Sans / Roboto).
-- **Любой источник данных** — CSV (pandas или стандартный `csv`) и JSON (список словарей). Достаточно поля `invoice_id` и позиций с ценой и количеством.
-- **Кроссплатформенность** — один и тот же скрипт на Windows и macOS.
-
-Идеально для регулярной выгрузки документов из одних и тех же данных без ручного копирования в Word или Excel.
+Works for invoices, order summaries, product catalogs, or any custom document you model with a template.
 
 ---
 
-## Быстрый старт
+## Preview
+
+![Generated invoice example](assets/invoice-modern-preview.png)
+
+Example generated from the tracked CSV sample using the modern invoice template.
+
+---
+
+## Quick start
 
 ```bash
-# Клонируйте репозиторий и перейдите в папку (Windows и macOS)
-git clone <URL-вашего-репозитория>
+git clone <repository-url>
 cd pdf_checkmaker
 
-# Создайте виртуальное окружение (рекомендуется)
 python -m venv venv
-# Windows: venv\Scripts\activate
-# macOS / Linux: source venv/bin/activate
+# Windows:  venv\Scripts\activate
+# macOS/Linux: source venv/bin/activate
 
-# Установите зависимости
 pip install -r requirements.txt
-
-# Запустите генератор
 python pdf_checkmaker.py
 ```
 
-Скрипт создаст папки `data`, `templates` и `output` (если их ещё нет), покажет списки файлов и шаблонов. Введите номер файла данных, номер шаблона и номер записи (заказа/счёта/партии) — готовый PDF появится в `output` и откроется в программе просмотра по умолчанию.
+The script lists files in `data/` and `templates/`, prompts for selections, validates input, writes a timestamped PDF to `output/`, and tries to open it in the default viewer.
 
 ---
 
-## Структура проекта
+## Project structure
 
 ```
 pdf_checkmaker/
-├── pdf_checkmaker.py          # основной скрипт
-├── requirements.txt           # pandas, Jinja2, WeasyPrint
+├── pdf_checkmaker.py       # CLI entry point
+├── requirements.txt
 ├── README.md
-├── DEPLOY.md                  # инструкция по отправке в репозиторий
-├── data/                      # исходные данные (CSV и JSON)
-│   ├── invoices.csv
-│   ├── orders.json
-│   ├── catalog_devices.csv
-│   ├── catalog_groceries.csv
-│   ├── catalog_office.csv
-│   ├── orders_with_sku.json
-│   └── ...                    # другие файлы по необходимости
-├── templates/                 # HTML-шаблоны (Jinja2)
-│   ├── invoice_classic.html   # классический стиль «под старину»
-│   ├── invoice_logo.html      # с логотипом и реквизитами компании
-│   ├── invoice_modern.html    # современный дизайн (карточка, тени)
-│   ├── order_detailed.html    # детализация заказа
-│   └── product_catalog.html   # каталог товаров
-└── output/                    # сгенерированные PDF
+├── assets/                 # Portfolio preview image
+│   └── invoice-modern-preview.png
+├── tests/
+│   └── test_pdf_checkmaker.py
+├── data/                   # CSV and JSON input (sample files included)
+├── templates/              # HTML + Jinja2 templates
+└── output/                 # Generated PDFs (gitignored)
 ```
 
 ---
 
-## Требования
+## Requirements
 
-- Python 3.7+
-- **pandas** — чтение CSV (с fallback на стандартный модуль `csv`)
-- **Jinja2** — подстановка данных в HTML-шаблоны
-- **WeasyPrint** — конвертация HTML в PDF
+- **Python 3.10+** (runtime-tested on Python 3.12, Windows only — see platform notes below)
+- **pandas** — CSV reading (falls back to stdlib `csv` if pandas fails)
+- **Jinja2** — template rendering with HTML auto-escaping and `StrictUndefined` (a typo'd template variable fails loudly instead of rendering blank)
+- **WeasyPrint** — HTML → PDF
 
-Установка одной командой: `pip install -r requirements.txt`
+Install: `pip install -r requirements.txt`
+
+### WeasyPrint system dependencies
+
+- **Python 3.10+** — runtime-verified on Python 3.12, Windows only in this audit
+- Install packages: `pip install -r requirements.txt`
+- **WeasyPrint may require native/system libraries** depending on platform and version (including WeasyPrint 66 from `requirements.txt`)
+- On **Windows**, Python usage often needs Pango and related native dependencies — see the [WeasyPrint installation docs](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html) (including MSYS2-based setup where applicable)
+- On **macOS** and **Linux**, system packages (e.g. Pango, Cairo) may be required depending on your environment
+- **macOS/Linux have not been runtime-verified** in this audit
 
 ---
 
-## Формат данных
+## Input data format
 
-В каждом файле данных должны быть записи (строки CSV или объекты в JSON-массиве) с полем **`invoice_id`** и полями позиций, например:
+Each row/object represents one line item. Records with the same `invoice_id` belong to one document.
 
-- `product_name` (или `name`) — название товара
-- `price` — цена за единицу
-- `qty` — количество
+### Required fields
 
-Опционально: `sku` — артикул (для шаблонов с колонкой SKU).
+| Field | Description |
+|-------|-------------|
+| `invoice_id` | Document / order identifier (non-empty on every row) |
+| `product_name`, `name`, or `product` | Line item title (at least one, non-empty) |
+| `price` | Unit price (≥ 0; integer, decimal, or comma decimal) |
+| `qty` | Quantity (≥ 0) |
 
-Скрипт сам посчитает итог по каждой записи (`price × qty`) и передаст в шаблон переменные `invoice_id`, `items`, `total` и `date`.
+Optional: `sku` and any extra columns your template reads.
 
-**Пример CSV** (`data/invoices.csv`):
+The script validates all rows before rendering, computes totals with `Decimal` arithmetic, and passes `invoice_id`, `items`, `total`, `date`, and `payment_terms` to the template.
+
+### Monetary calculation
+
+All money is calculated once, in Python, using `Decimal` with `ROUND_HALF_UP` — templates never multiply price × qty themselves, they only display precomputed strings. Each line total is `price × qty` rounded HALF_UP to 2 decimals, and the document total is the **sum of those same rounded line totals**, so the sum of the amounts printed on the PDF always equals the printed total (no float drift, no rounding contradictions).
+
+`qty` is quantity, not money: its input precision is preserved as-is (a value like `0.004` stays `0.004`, it is never rounded to `0.00`). Negative quantities are rejected; zero is allowed (e.g. for placeholder/free lines).
+
+**CSV example** (`data/invoices.csv`):
 
 ```csv
 invoice_id,product_name,price,qty
@@ -98,7 +101,7 @@ INV-001,Товар А,100.50,2
 INV-001,Товар Б,250.00,1
 ```
 
-**Пример JSON** (`data/orders.json`):
+**JSON example** (`data/orders.json`):
 
 ```json
 [
@@ -109,48 +112,57 @@ INV-001,Товар Б,250.00,1
 
 ---
 
-## Шаблоны
+## Templates
 
-В шаблоне доступны переменные:
+Built-in examples:
 
-| Переменная   | Описание |
-|-------------|----------|
-| `invoice_id` | Идентификатор записи (номер заказа, счёта, партии и т.д.) |
-| `items`     | Список словарей — все позиции по этому заказу |
-| `total`     | Сумма по позициям (price × qty) |
-| `date`      | Дата формирования (формат дд.мм.гггг) |
-| `payment_terms` | Порядок и срок оплаты (текст для подстановки в счёт) |
+| Template | Purpose |
+|----------|---------|
+| `invoice_classic.html` | Classic invoice layout |
+| `invoice_logo.html` | Invoice with demo company block |
+| `invoice_modern.html` | Modern card-style invoice |
+| `order_detailed.html` | Order line-item summary |
+| `product_catalog.html` | Catalog-style listing |
 
-В комплекте пять примеров:
+Add `.html` files to `templates/` — they appear in the menu automatically. Templates must stay inside `templates/`; user data is HTML-escaped on output.
 
-- **invoice_classic.html** — классический стиль «под старину».
-- **invoice_logo.html** — с блоком логотипа и реквизитами компании.
-- **invoice_modern.html** — современный дизайн с тенями и скруглениями.
-- **order_detailed.html** — детализация заказа с блоком «Итого к оплате».
-- **product_catalog.html** — вид каталога товаров по заказу.
-
-Добавляйте свои `.html` в `templates` — для счетов, заказов, каталогов или любых других документов. Они автоматически появятся в меню.
+Template variables: `invoice_id`, `items`, `total`, `date`, `payment_terms`.
 
 ---
 
-## Имя выходного файла
+## Output files
 
-PDF сохраняется в `output` с именем вида:
+PDFs are written to `output/` as:
 
 ```text
 invoice_<invoice_id>_<YYYYMMDD_HHMMSS>.pdf
 ```
 
-Например: `invoice_INV-001_20250311_143022.pdf`
+`invoice_id` is sanitized for safe filenames; output always stays inside `output/`. If the resulting path already exists (repeated generation in the same second, or two different IDs sanitizing to the same filename), a readable `_2`, `_3`, ... suffix is appended instead of silently overwriting the existing PDF.
 
 ---
 
-## Ошибки и ограничения
+## Validation and limitations
 
-- Если в данных нет поля `invoice_id`, скрипт сообщит об ошибке и завершится.
-- Для JSON ожидается массив объектов (list of dicts).
-- Кириллица обеспечивается шрифтами DejaVu Sans / Roboto (или системными fallback).
+- Empty files, missing `invoice_id`, empty IDs, missing names/prices/qty, negative amounts, NaN/Infinity, and malformed numbers are rejected with explicit errors.
+- JSON must be a list of objects.
+- Returns/credits (negative lines) are not supported.
+- Interactive CLI only — no web UI, database, or batch mode.
+- Cyrillic text uses DejaVu Sans / system fallbacks via WeasyPrint CSS.
 
 ---
 
-Соберите данные в CSV или JSON, выберите или создайте шаблон — и получайте аккуратные PDF: счета, заказы, каталоги и любые другие документы без лишних программ.
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Unit tests cover parsing, validation, Decimal money/quantity precision, product-name normalization, JSON/CSV input validation, output-filename collisions, HTML escaping, `StrictUndefined` template errors, viewer-open reporting, and (when WeasyPrint is available) one smoke PDF render.
+
+---
+
+## Platform notes
+
+- **Windows**: runtime-tested for PDF generation (Python 3.12).
+- **macOS / Linux**: code paths use `pathlib` and `webbrowser`, which are cross-platform; not runtime-tested on these OSes in this project.

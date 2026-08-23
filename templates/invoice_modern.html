@@ -39,10 +39,10 @@
         <tbody>
           {% for item in items %}
           <tr>
-            <td>{{ item.get('product_name', item.get('name', '—')) }}</td>
-            <td class="amount">{{ item.get('price', 0) }}</td>
-            <td class="amount">{{ item.get('qty', 0) }}</td>
-            <td class="amount">{{ (item.get('price', 0) * item.get('qty', 0)) | round(2) }}</td>
+            <td>{{ item.product_name }}</td>
+            <td class="amount">{{ item.price }}</td>
+            <td class="amount">{{ item.qty }}</td>
+            <td class="amount">{{ item.line_total }}</td>
           </tr>
           {% endfor %}
           <tr class="total-row">

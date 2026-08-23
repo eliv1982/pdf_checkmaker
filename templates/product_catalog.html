@@ -35,10 +35,10 @@
       {% for item in items %}
       <tr>
         <td class="col-num">{{ loop.index }}</td>
-        <td>{{ item.get('product_name', item.get('name', '—')) }}</td>
-        <td class="col-price">{{ item.get('price', 0) }}</td>
-        <td class="col-qty">{{ item.get('qty', 0) }}</td>
-        <td class="col-sum">{{ (item.get('price', 0) * item.get('qty', 0)) | round(2) }}</td>
+        <td>{{ item.product_name }}</td>
+        <td class="col-price">{{ item.price }}</td>
+        <td class="col-qty">{{ item.qty }}</td>
+        <td class="col-sum">{{ item.line_total }}</td>
       </tr>
       {% endfor %}
     </tbody>
